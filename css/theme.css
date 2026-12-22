@@ -1,0 +1,102 @@
+/* Theme layer: colour, gradients and depth. Loaded after style.css and components.css. */
+:root {
+  --bg: #f5f3ff;
+  --tint: #e0e7ff;
+  --accent: #6366f1;
+  --accent-2: #a855f7;
+  --shadow: 0 2px 10px rgba(79, 70, 229, 0.08);
+}
+body[data-tab="sport"] { --tint: #ffedd5; --accent: #f97316; --accent-2: #ef4444; --shadow: 0 2px 10px rgba(249, 115, 22, 0.12); }
+body[data-tab="reading"] { --tint: #e0f2fe; --accent: #0ea5e9; --accent-2: #10b981; --shadow: 0 2px 10px rgba(14, 165, 233, 0.12); }
+
+body {
+  background:
+    radial-gradient(circle at 0% 0%, var(--tint), transparent 45%),
+    radial-gradient(circle at 100% 100%, var(--tint), transparent 40%),
+    var(--bg);
+  background-attachment: fixed;
+  transition: background 0.3s;
+}
+
+h1 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+
+h2 { display: flex; align-items: center; gap: 8px; }
+h2::before {
+  content: "";
+  width: 6px;
+  height: 1.1em;
+  border-radius: 4px;
+  background: linear-gradient(var(--accent), var(--accent-2));
+}
+
+/* Tabs as pills */
+.tabs { border-bottom: none; gap: 8px; flex-wrap: wrap; }
+.tabs [role="tab"] {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  padding: 8px 18px;
+  box-shadow: var(--shadow);
+}
+.tabs [role="tab"][aria-selected="true"] {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Buttons and inputs */
+button, input, select { transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+button.primary, .form button {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+button.primary:hover, .form button:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15); }
+input[type="checkbox"], input[type="range"] { accent-color: var(--accent); }
+
+/* Cards */
+.item {
+  --c: var(--accent);
+  border-left: 4px solid var(--c);
+  box-shadow: var(--shadow);
+}
+.item.done { opacity: 0.75; }
+.cat-work { --c: #3b82f6; }
+.cat-health { --c: #10b981; }
+.cat-learning { --c: #8b5cf6; }
+.cat-social { --c: #ec4899; }
+.cat-chores { --c: #f59e0b; }
+.cat-fun { --c: #06b6d4; }
+
+.day { box-shadow: var(--shadow); }
+.day.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  color: #fff;
+}
+.day strong { font-size: 1.2rem; }
+
+/* Progress bars */
+.bar { background: rgba(0, 0, 0, 0.07); height: 10px; }
+.bar span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.4s; }
+
+.summary { font-weight: 500; }
+.empty { background: rgba(255, 255, 255, 0.6); border: 1px dashed var(--line); border-radius: var(--radius); }
+.file-btn, .footer button { box-shadow: var(--shadow); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  button:hover { transform: none !important; }
+}

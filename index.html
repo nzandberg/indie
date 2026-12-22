@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Tracker</title>
+  <meta name="description" content="Track your day, sport, injury recovery and reading.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Daily Tracker</h1>
+
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button id="tab-daily" role="tab" type="button" aria-controls="panel-daily" aria-selected="true">📅 Daily</button>
+      <button id="tab-sport" role="tab" type="button" aria-controls="panel-sport" aria-selected="false">🏃 Sport</button>
+      <button id="tab-reading" role="tab" type="button" aria-controls="panel-reading" aria-selected="false">📚 Reading</button>
+    </div>
+
+    <section id="panel-daily" role="tabpanel" aria-labelledby="tab-daily">
+      <header class="header">
+        <div class="date-nav">
+          <button id="d-prev" type="button" aria-label="Previous day">&larr;</button>
+          <input id="d-date" type="date" aria-label="Selected date">
+          <button id="d-next" type="button" aria-label="Next day">&rarr;</button>
+          <button id="d-today" type="button">Today</button>
+        </div>
+        <p id="d-summary" class="summary" aria-live="polite"></p>
+      </header>
+
+      <h2>To-do</h2>
+      <form id="t-form" class="row">
+        <input id="t-title" type="text" placeholder="Add a to-do" required maxlength="200" aria-label="To-do">
+        <button type="submit" class="primary">Add</button>
+      </form>
+      <ul id="t-list" class="list"></ul>
+      <p id="t-empty" class="empty" hidden>No to-dos. Open ones carry over to the next day.</p>
+
+      <h2>Log</h2>
+      <form id="d-form" class="form">
+        <input id="d-title" type="text" placeholder="What did you do?" required maxlength="200" aria-label="Activity">
+        <input id="d-time" type="time" aria-label="Time (optional)">
+        <input id="d-minutes" type="number" min="0" max="1440" placeholder="Min" aria-label="Duration in minutes (optional)">
+        <select id="d-category" aria-label="Category"></select>
+        <button type="submit">Add</button>
+      </form>
+      <ul id="d-list" class="list"></ul>
+      <p id="d-empty" class="empty" hidden>Nothing logged for this day yet.</p>
+
+      <h2>Last 7 days</h2>
+      <div id="d-week" class="week-grid"></div>
+      <p><button id="d-clear" type="button" class="danger">Clear this day's log</button></p>
+    </section>
+
+    <section id="panel-sport" role="tabpanel" aria-labelledby="tab-sport" hidden>
+      <h2>Weekly goal</h2>
+      <div class="row">
+        <label for="s-goal">Sessions per week</label>
+        <input id="s-goal" type="number" min="1" max="50" value="3">
+      </div>
+      <p id="s-goal-text" class="summary" aria-live="polite"></p>
+      <div id="s-goal-bar"></div>
+
+      <h2>Log a session</h2>
+      <form id="s-form" class="form sport-form">
+        <select id="s-type" aria-label="Sport"></select>
+        <input id="s-date" type="date" required aria-label="Date">
+        <input id="s-minutes" type="number" min="1" max="1440" placeholder="Min" required aria-label="Duration in minutes">
+        <input id="s-km" type="number" min="0" step="0.01" placeholder="km" aria-label="Distance in km (optional)">
+        <input id="s-notes" type="text" placeholder="Notes (optional)" maxlength="200" aria-label="Notes">
+        <button type="submit">Add</button>
+      </form>
+      <p id="s-totals" class="summary"></p>
+      <ul id="s-list" class="list"></ul>
+      <p id="s-empty" class="empty" hidden>No sessions yet.</p>
+
+      <h2>Training stats</h2>
+      <div id="s-stats"></div>
+
+      <h2>Injury recovery</h2>
+      <form id="i-form" class="form sport-form">
+        <input id="i-part" type="text" placeholder="Body part (e.g. left knee)" required maxlength="80" aria-label="Body part">
+        <input id="i-date" type="date" required aria-label="Injury date">
+        <select id="i-severity" aria-label="Severity"></select>
+        <input id="i-notes" type="text" placeholder="Notes (optional)" maxlength="200" aria-label="Injury notes">
+        <button type="submit">Add</button>
+      </form>
+      <ul id="i-list" class="list"></ul>
+      <p id="i-empty" class="empty" hidden>No injuries logged.</p>
+
+      <h3>Pain check-in</h3>
+      <form id="p-form" class="row">
+        <select id="p-injury" aria-label="Injury"></select>
+        <input id="p-date" type="date" required aria-label="Check-in date">
+        <input id="p-level" type="range" min="0" max="10" value="0" aria-label="Pain level 0 to 10">
+        <output id="p-level-val" for="p-level">0</output>
+        <button type="submit" class="primary">Save</button>
+      </form>
+      <div id="p-trend" class="trend"></div>
+      <p id="p-empty" class="empty" hidden>No check-ins for this injury yet.</p>
+
+      <h3>Recovery checklist</h3>
+      <form id="r-form" class="row">
+        <input id="r-title" type="text" placeholder="Rehab item (e.g. ice 15 min)" required maxlength="120" aria-label="Rehab item">
+        <button type="submit" class="primary">Add</button>
+      </form>
+      <div class="row">
+        <label for="r-date">Day</label>
+        <input id="r-date" type="date" required>
+        <span id="r-summary" class="summary"></span>
+      </div>
+      <ul id="r-list" class="list"></ul>
+      <p id="r-empty" class="empty" hidden>No rehab items yet.</p>
+    </section>
+
+    <section id="panel-reading" role="tabpanel" aria-labelledby="tab-reading" hidden>
+      <h2>Yearly goal</h2>
+      <div class="row">
+        <label for="b-goal">Books this year</label>
+        <input id="b-goal" type="number" min="1" max="500" value="12">
+      </div>
+      <p id="b-goal-text" class="summary" aria-live="polite"></p>
+      <div id="b-goal-bar"></div>
+
+      <h2>Add a book</h2>
+      <form id="b-form" class="form sport-form">
+        <input id="b-title" type="text" placeholder="Title" required maxlength="150" aria-label="Title">
+        <input id="b-author" type="text" placeholder="Author" maxlength="100" aria-label="Author">
+        <select id="b-status" aria-label="Status"></select>
+        <input id="b-pages" type="number" min="0" placeholder="Total pages" aria-label="Total pages (optional)">
+        <input id="b-notes" type="text" placeholder="Notes (optional)" maxlength="300" aria-label="Notes">
+        <button type="submit">Add</button>
+      </form>
+      <ul id="b-list" class="list"></ul>
+      <p id="b-empty" class="empty" hidden>No books yet.</p>
+
+      <h2>Daily reading log</h2>
+      <form id="l-form" class="form sport-form">
+        <input id="l-date" type="date" required aria-label="Date">
+        <select id="l-book" aria-label="Book (optional)"></select>
+        <input id="l-pages" type="number" min="0" placeholder="Pages" aria-label="Pages read">
+        <input id="l-minutes" type="number" min="0" placeholder="Min" aria-label="Minutes read (optional)">
+        <button type="submit">Add</button>
+      </form>
+      <p id="l-summary" class="summary"></p>
+      <ul id="l-list" class="list"></ul>
+      <p id="l-empty" class="empty" hidden>No reading logged yet.</p>
+
+      <h2>Reading stats</h2>
+      <div id="b-stats"></div>
+    </section>
+
+    <footer class="footer">
+      <button id="export" type="button">Export all</button>
+      <label class="file-btn">Import<input id="import" type="file" accept="application/json" hidden></label>
+      <button id="clear" type="button" class="danger">Delete all data</button>
+      <p>Data is saved only in this browser.</p>
+    </footer>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/books-api.js"></script>
+  <script src="js/sport-stats.js"></script>
+  <script src="js/reading-stats.js"></script>
+  <script src="js/daily.js"></script>
+  <script src="js/todos.js"></script>
+  <script src="js/sport.js"></script>
+  <script src="js/injury.js"></script>
+  <script src="js/reading.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
