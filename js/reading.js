@@ -174,16 +174,17 @@
   function addBook(o) {
     var status = STATUS.indexOf(o.status) >= 0 ? o.status : 'Want to read';
     var pages = Math.floor(T.num(o.pages));
+    var picked = Array.isArray(o.genres);
     var book = {
       id: T.uid(), title: o.title, author: o.author || '', status: status,
       pages: pages, current: status === 'Finished' ? pages : 0, rating: 0,
       notes: o.notes || '', finished: status === 'Finished' ? T.todayStr() : '',
-      coverId: Math.floor(T.num(o.coverId)), genres: [], looked: false
+      coverId: Math.floor(T.num(o.coverId)), genres: picked ? o.genres : [], looked: picked
     };
     state.books.push(book);
     save();
     render();
-    enrich(book);
+    if (!picked) enrich(book);
   }
 
   T.fillSelect($('b-status'), STATUS);
@@ -193,10 +194,13 @@
     e.preventDefault();
     var title = $('b-title').value.trim();
     if (!title) return;
+    var pick = T.picked && T.picked.title === title ? T.picked : null;
     addBook({
       title: title, author: $('b-author').value.trim(), status: $('b-status').value,
-      pages: $('b-pages').value, notes: $('b-notes').value.trim()
+      pages: $('b-pages').value, notes: $('b-notes').value.trim(),
+      coverId: pick ? pick.coverId : 0, genres: pick ? pick.genres : null
     });
+    T.picked = null;
     $('b-title').value = '';
     $('b-author').value = '';
     $('b-pages').value = '';

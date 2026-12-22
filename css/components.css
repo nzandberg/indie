@@ -70,3 +70,18 @@ h3 { font-size: 1rem; margin: 24px 0 8px; }
 .suggest button { font-size: 0.8rem; padding: 4px 8px; margin-top: auto; }
 
 @media (max-width: 560px) { .stat-row { grid-template-columns: 80px 1fr minmax(50px, auto); } }
+
+/* Title autocomplete */
+.ac-wrap { position: relative; grid-column: span 2; }
+.ac-wrap input { width: 100%; }
+.sport-form .ac-wrap input[type="text"] { grid-column: auto; }
+.ac-list { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; max-height: 320px; overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
+.ac-item { display: flex; gap: 10px; align-items: center; padding: 6px; border-radius: 8px; cursor: pointer; }
+.ac-item:hover, .ac-item[aria-selected="true"] { background: var(--tint); }
+.ac-item .cover { width: 32px; height: 48px; font-size: 1rem; }
+.ac-text { min-width: 0; }
+.ac-text .title { font-weight: 600; overflow-wrap: anywhere; }
+.ac-text .meta { font-size: 0.8rem; color: var(--muted); }
+.ac-msg { padding: 10px; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 560px) { .ac-wrap { grid-column: 1 / -1; } }

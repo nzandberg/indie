@@ -126,7 +126,10 @@
 
       <h2>Add a book</h2>
       <form id="b-form" class="form sport-form">
-        <input id="b-title" type="text" placeholder="Title" required maxlength="150" aria-label="Title">
+        <div class="ac-wrap">
+          <input id="b-title" type="text" placeholder="Title (start typing for suggestions)" required maxlength="150" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="b-suggest" aria-label="Title">
+          <ul id="b-suggest" class="ac-list" role="listbox" aria-label="Book suggestions" hidden></ul>
+        </div>
         <input id="b-author" type="text" placeholder="Author" maxlength="100" aria-label="Author">
         <select id="b-status" aria-label="Status"></select>
         <input id="b-pages" type="number" min="0" placeholder="Total pages" aria-label="Total pages (optional)">
@@ -162,6 +165,7 @@
 
   <script src="js/store.js"></script>
   <script src="js/books-api.js"></script>
+  <script src="js/book-suggest.js"></script>
   <script src="js/sport-stats.js"></script>
   <script src="js/reading-stats.js"></script>
   <script src="js/daily.js"></script>

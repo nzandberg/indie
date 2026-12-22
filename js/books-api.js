@@ -3,6 +3,7 @@
 
   // Open Library: free, no API key. Used for covers, genres and author suggestions.
   var BASE = 'https://openlibrary.org/search.json';
+  var el = T.el;
 
   var GENRES = [
     ['Fantasy', /fantasy/], ['Science fiction', /science fiction|sci-fi/],
@@ -19,9 +20,9 @@
     ['Cooking', /cook/]
   ];
 
-  function get(url) {
+  function get(url, ctrl) {
     if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
-    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    ctrl = ctrl || (typeof AbortController !== 'undefined' ? new AbortController() : null);
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
     return fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function (r) {
       clearTimeout(timer);
@@ -75,6 +76,25 @@
     });
   }
 
+  // Type-ahead search: returns up to 6 matches with title, author, cover, pages and genres.
+  function search(query, ctrl) {
+    var url = BASE + '?q=' + encodeURIComponent(query) + '&limit=6' +
+      '&fields=key,title,author_name,cover_i,number_of_pages_median,subject';
+    return get(url, ctrl).then(function (j) {
+      return T.arr(j && j.docs).filter(function (d) {
+        return d && typeof d.title === 'string' && d.title;
+      }).map(function (d) {
+        return {
+          title: d.title,
+          author: T.arr(d.author_name)[0] || '',
+          coverId: Math.floor(T.num(d.cover_i)),
+          pages: Math.floor(T.num(d.number_of_pages_median)),
+          genres: genresOf(d.subject)
+        };
+      });
+    });
+  }
+
   function coverUrl(id, size) {
     return 'https://covers.openlibrary.org/b/id/' + Math.floor(T.num(id)) + '-' + (size || 'M') + '.jpg';
   }
@@ -98,7 +118,7 @@
   }
 
   T.library = {
-    lookup: lookup, worksBy: worksBy, coverUrl: coverUrl, coverEl: coverEl,
+    lookup: lookup, worksBy: worksBy, search: search, coverUrl: coverUrl, coverEl: coverEl,
     norm: norm, genresOf: genresOf
   };
 })(window.Tracker);
